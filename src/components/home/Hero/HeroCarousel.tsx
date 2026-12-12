@@ -105,10 +105,14 @@ const HeroCarousel = () => {
       {/* Intro Logo Motion */}
       {!introFinished && (
         <div
-          className="absolute inset-0 z-30 overflow-hidden bg-black"
+          className="absolute inset-0 z-30 overflow-hidden"
           aria-label="لوگوموشن RCUT"
         >
+          {/* Mobile Video */}
           <video
+            className="absolute inset-0 h-full w-full object-cover sm:hidden"
+            src="/mobile2.webm"
+            poster="/mobile2.webp"
             autoPlay
             muted
             playsInline
@@ -117,20 +121,22 @@ const HeroCarousel = () => {
             controls={false}
             onEnded={finishIntro}
             onError={finishIntro}
-            className="absolute inset-0 h-full w-full object-cover"
-          >
-            <source
-              src="/mobile2.webm"
-              type="video/webm"
-              media="(max-width: 639px)"
-            />
+          />
 
-            <source
-              src="/22.webm"
-              type="video/webm"
-              media="(min-width: 640px)"
-            />
-          </video>
+          {/* Desktop Video */}
+          <video
+            className="absolute inset-0 hidden h-full w-full object-cover sm:block"
+            src="/22.webm"
+            poster="/22.webp"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            loop={false}
+            controls={false}
+            onEnded={finishIntro}
+            onError={finishIntro}
+          />
         </div>
       )}
     </section>
